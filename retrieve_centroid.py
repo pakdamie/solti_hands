@@ -1,0 +1,37 @@
+import os
+
+def retrieve_centroid(path_name):
+    """Extract centroid coordinates from all files in a directory."""
+
+    # list files in folder
+    centroid_list = []
+
+    files = sorted(
+        f for f in os.listdir(path_name)
+        if os.path.isfile(os.path.join(path_name, f))
+    )
+
+    for frame_num, filename in enumerate(files):        
+        full_path = os.path.join(path_name, filename)  # create full path
+        try:
+            with open(full_path, "r") as f:
+                lines = f.readlines()  # read all lines from this file
+        except (FileNotFoundError, PermissionError) as e:
+            print(f"Skipping {filename}: {e}")
+            continue
+
+        for hand in range(0,2):
+            hand_centroids = lines[hand].split()          # splits by whitespace
+            hand_1_coords = float(hand_centroids[1])  
+            hand_2_coords = float(hand_centroids[2])  
+            centroid_list.append([frame_num,hand_1_coords, hand_2_coords])
+    
+    return(centroid_list)
+
+
+if __name__ == "__main__":
+    path = "hands_data/obj_train_data/"
+    centroids = retrieve_centroid(path)
+    print(f"Retrieved {len(centroids)} centroids.")
+
+
