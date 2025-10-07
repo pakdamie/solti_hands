@@ -20,11 +20,13 @@ def retrieve_centroid(path_name):
             print(f"Skipping {filename}: {e}")
             continue
 
+        #Each frame has two lines (two hands), we want to pull out the 
+        #second and third coordinates (x,y centroids)
         for hand in range(0,2):
             hand_centroids = lines[hand].split()          # splits by whitespace
-            hand_1_coords = float(hand_centroids[1])  
-            hand_2_coords = float(hand_centroids[2])  
-            centroid_list.append([frame_num,hand_1_coords, hand_2_coords])
+            hand_x_coords = float(hand_centroids[1])  
+            hand_y_coords = float(hand_centroids[2])  
+            centroid_list.append([frame_num,hand_x_coords, hand_y_coords])
     
     return(centroid_list)
 
