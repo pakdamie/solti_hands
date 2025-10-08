@@ -3,15 +3,6 @@ library(gganimate)
 library(magick)
 
 centroid_df <- read.csv("centroids.csv")
-frames <- list.files(path = "frames/", pattern = "\\.jpg$", full.names = TRUE)
-img_list <- image_read(frames)
-
-test_df <- subset(centroid_df, centroid_df$frame_num==0)
-
-ggplot(test_df, aes(x =x_coord, y= y_coord)) + geom_point()
-
-
-
 
 anim <- ggplot(centroid_df, 
   aes(x = x_coord * 480, y = y_coord * 360, color = hand, group = hand)) +
