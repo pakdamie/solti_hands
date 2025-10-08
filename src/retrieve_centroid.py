@@ -2,7 +2,6 @@ import os
 
 def retrieve_centroid(path_name):
     """Extract centroid coordinates from all files in a directory."""
-
     # list files in folder
     centroid_list = []
 
@@ -26,14 +25,18 @@ def retrieve_centroid(path_name):
             hand_centroids = lines[hand].split()          # splits by whitespace
             hand_x_coords = float(hand_centroids[1])  
             hand_y_coords = float(hand_centroids[2])  
-            centroid_list.append([frame_num,hand_x_coords, hand_y_coords])
+            hand_y_coords_plot = 1 - hand_y_coords
+
+
+            if hand == 0:
+                side = "right"
+            else:
+                side = "left"
+            centroid_list.append([frame_num,hand_x_coords, hand_y_coords_plot, side])
     
+
+
+        
     return(centroid_list)
-
-
-if __name__ == "__main__":
-    path = "hands_data/obj_train_data/"
-    centroids = retrieve_centroid(path)
-    print(f"Retrieved {len(centroids)} centroids.")
 
 
